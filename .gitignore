@@ -1,0 +1,7 @@
+node_modules
+.next
+.env.local
+.env*.local
+.ruff_cache
+tsconfig.tsbuildinfo
+.DS_Store
