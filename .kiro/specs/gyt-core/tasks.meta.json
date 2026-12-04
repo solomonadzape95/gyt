@@ -1,0 +1,175 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Initialize Next.js 14 App Router project with TypeScript, Tailwind CSS, ESLint. Install dependencies: `isomorphic-git`, `@isomorphic-git/lightning-fs`, `@google/generative-ai`, `jszip`, `fast-check`.": [
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796154798042
+      },
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796158486416
+      }
+    ],
+    "1.2 Create `src/types/scene.ts` defining `SpacePreset`, `ObjectStatus`, `SceneObject`, `SceneJson`.": [
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796158500218
+      },
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159200556
+      }
+    ],
+    "1.3 Create `src/types/repo.ts` defining `RepoMeta`, `CommitSummary`, `PresetConfig`.": [
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796158511503
+      },
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159210716
+      }
+    ],
+    "1.4 Create `src/lib/presets.ts` exporting the `PRESETS` constant with all four entries (`desk`, `airbnb`, `workshop`, `retail`), each with `label`, `defaultBranch`, and `vlmInstruction`.": [
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796158521540
+      },
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159188330
+      }
+    ],
+    "1.5 Create `src/lib/scene.ts` with `serializeScene(scene: SceneJson): string` and `parseScene(raw: string): SceneJson`. Enforce: alphabetically sorted top-level keys, `objects` sorted by `id`, per-object keys alphabetically sorted, `bbox` values rounded to 4 decimal places.": [
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796158532311
+      },
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159157191
+      }
+    ],
+    "1.6 Write property-based tests in `src/__tests__/scene.test.ts` using `fast-check` covering P3.1 (Scene Determinism) and P3.2 (BBox Bounds). Tests must pass before Task 2 begins.": [
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796158544646
+      },
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159166407
+      }
+    ],
+    "1.7 Write unit tests in `src/__tests__/presets.test.ts` covering P1.1 (Preset Exhaustiveness) and P1.2 (Branch-Preset Bijection).": [
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796158554203
+      },
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159179731
+      }
+    ],
+    "Task 1: Core Types, Presets & Project Scaffold": [
+      {
+        "executionId": "936bc060-ab01-4e07-9bbc-cffca1892054",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159210749
+      }
+    ],
+    "2.1 Create `src/lib/fs.ts` with `getFS(): LightningFS` singleton (guarded for browser-only execution) and `getRepoPath(repoId: string): string`.": [
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159321470
+      },
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159957093
+      }
+    ],
+    "2.2 Create `src/lib/git.ts` and implement `initRepo(repoId, preset, displayName)`: initialize git repo at `/repos/<repoId>`, write `meta.json` (sorted keys), `git add`, `git commit` with message `snapshot(<preset>): <ISO>` and author `{ name: \"gyt\", email: \"gyt@local\" }`.": [
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796159964208
+      },
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160181673
+      }
+    ],
+    "2.3 Implement `commitSnapshot(repoId, scene, frameWebp)` in `git.ts`: write `scene.json` (via `serializeScene`), write `frame.webp`, `git add` both, `git commit`, return SHA.": [
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160192133
+      },
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160200096
+      }
+    ],
+    "2.4 Implement `readHead(repoId)` in `git.ts`: resolve HEAD, read `scene.json` and `frame.webp` from the working tree; return `null` if no commits.": [
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160208651
+      },
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160222995
+      }
+    ],
+    "2.5 Implement `listCommits(repoId)` in `git.ts`: walk commits with `git.log`, return `CommitSummary[]` in reverse chronological order.": [
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160236674
+      },
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160246165
+      }
+    ],
+    "2.6 Implement `listBranches(repoId)`, `checkoutBranch(repoId, branch)`, and `readFileAtCommit(repoId, sha, filename)` in `git.ts`.": [
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160257085
+      },
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160266078
+      }
+    ],
+    "2.7 Write integration tests in `src/__tests__/git.test.ts` using an in-memory LightningFS instance covering P3.3 (Commit Message Format), P5.1 (Log Order), and P5.4 (SHA Consistency).": [
+      {
+        "executionId": "1988525f-a6a8-4d44-8f53-e834fc45a012",
+        "chatSessionId": "sess_c485b10e-615f-4945-a825-135caf6baae0",
+        "timestamp": 1796160277661
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync Spec Tasks",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "agent",
+        "prompt": "Audit the current src/ directory against .kiro/specs/gyt-core/tasks.md and update task checkboxes to reflect actual implementation progress.\n\nProcedure:\n1. Read .kiro/specs/gyt-core/tasks.md to get the full task and sub-task list.\n2. For each sub-task, determine its completion status by inspecting the src/ directory:\n   - Check whether the file or module the sub-task describes exists (e.g. src/lib/fs.ts for Task 2.1).\n   - For sub-tasks that describe a function, check whether the function is exported from the expected file.\n   - For sub-tasks that describe a test file, check whether the test file exists under src/__tests__/.\n   - For sub-tasks that describe a component, check whether the component file exists under src/components/.\n   - For sub-tasks that describe a Next.js route, check whether the route file exists under src/app/.\n3. Mark a sub-task `- [x]` if its described artifact exists and appears structurally complete (exported, not an empty stub).\n4. Mark a sub-task `- [ ]` if the artifact is absent or is an empty placeholder.\n5. Mark a parent task `- [x]` only if ALL of its sub-tasks are `- [x]`.\n6. Write the updated checkboxes back to .kiro/specs/gyt-core/tasks.md. Preserve all other content (headings, descriptions, the dependency graph, notes) exactly — only change `[ ]` to `[x]` or vice versa.\n7. Report a summary: how many tasks are complete, how many are in progress (some sub-tasks done), how many are not started."
+      }
+    }
+  ]
+}

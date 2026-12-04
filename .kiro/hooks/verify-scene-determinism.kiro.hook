@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify Scene Determinism",
+      "trigger": "PostFileSave",
+      "matcher": "src/lib/(?:git|vlm)/.*",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in src/lib/git/ or src/lib/vlm/ was just saved. Verify that the change does not break scene.json serialization determinism as required by spatial-git-contract.md.\n\nCheck the following invariants:\n\n1. **Alphabetical key sorting** — the top-level keys of every SceneJson object must serialize in this exact order: `capturedAt`, `objects`, `spacePreset`. Each object inside the `objects` array must serialize its keys in this order: `bbox`, `id`, `label`, `status`, `zone`. Confirm that serializeScene() in src/lib/scene.ts enforces this via an explicit sort pass and does NOT rely on insertion order.\n\n2. **Normalized bounding boxes** — every `bbox` value in a SceneJson must satisfy `0 ≤ value ≤ 1`. Confirm that serializeScene() rounds each bbox component to 4 decimal places (Math.round(v * 10000) / 10000) to suppress float noise between captures.\n\n3. **Stable object IDs** — object `id` values must be preserved across diff calls. Confirm that nothing in the changed file generates new IDs for objects that already exist in HEAD's scene.json. The /api/diff route must pass sceneA.objects to Gemini so existing IDs are reused.\n\nIf any of these invariants are violated or at risk in the saved file, explain the specific violation and suggest the minimal fix. If all invariants hold, confirm with a brief summary."
+      }
+    }
+  ]
+}
