@@ -1,0 +1,78 @@
+{
+  "capturedAt": "2026-12-01T18:42:00.000Z",
+  "objects": [
+    {
+      "bbox": [
+        0.05,
+        0.58,
+        0.4167,
+        0.2
+      ],
+      "id": "obj_001",
+      "label": "coffee table",
+      "status": "present",
+      "zone": "living-room"
+    },
+    {
+      "bbox": [
+        0.4667,
+        0.47,
+        0.5333,
+        0.33
+      ],
+      "id": "obj_002",
+      "label": "leather sofa",
+      "status": "present",
+      "zone": "living-room"
+    },
+    {
+      "bbox": [
+        0.3333,
+        0.24,
+        0.2167,
+        0.42
+      ],
+      "id": "obj_003",
+      "label": "ficus",
+      "status": "present",
+      "zone": "window"
+    },
+    {
+      "bbox": [
+        0.7,
+        0.72,
+        0.2667,
+        0.26
+      ],
+      "id": "obj_004",
+      "label": "side table",
+      "status": "present",
+      "zone": "living-room"
+    },
+    {
+      "bbox": [
+        0.7417,
+        0.665,
+        0.0833,
+        0.11
+      ],
+      "id": "obj_005",
+      "label": "cactus",
+      "status": "present",
+      "zone": "living-room"
+    },
+    {
+      "bbox": [
+        0.8,
+        0.72,
+        0.1667,
+        0.09
+      ],
+      "id": "obj_006",
+      "label": "black tray",
+      "status": "present",
+      "zone": "living-room"
+    }
+  ],
+  "spacePreset": "airbnb"
+}
