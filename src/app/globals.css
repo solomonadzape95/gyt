@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: #0d0d0d;
+  --color-surface: #1a1a1a;
+  --color-border: #242424;
+  --color-text: #e5e5e5;
+  --color-muted: #7a7a7a;
+  --color-sha: #6e6e6e;
+  --color-added: #22c55e;
+  --color-missing: #ef4444;
+  --color-moved: #f59e0b;
+  --color-present: #e5e5e5;
+  --color-rec: #ff3b30;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--color-canvas);
+}
+
+body {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--color-text);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) var(--color-canvas);
+}
